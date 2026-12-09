@@ -1,0 +1,1 @@
+document.addEventListener('click',event=>{const b=event.target.closest('[data-available-toggle]');if(b){const open=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',String(open));b.closest('.series-context').classList.toggle('is-available-open',open);}});
