@@ -6,7 +6,8 @@
 <h2 id="contact-title" class="visually-hidden">contact</h2>
 <button class="contact-open" type="button" data-contact-open="" aria-controls="contact-reveal" aria-expanded="false">Say hello <svg class="info-arrow info-arrow-right" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15m-5-5 5 5 5-5"/></svg></button>
 <div class="contact-reveal" id="contact-reveal"><div class="contact-reveal-inner">
-<form class="editorial-form contact-form" data-endpoint="/api/contact" data-success="Thank you — your message has been sent.">
+<form class="editorial-form contact-form" data-endpoint="https://api.web3forms.com/submit" data-success="Thank you — your message has been sent.">
+<input type="hidden" name="access_key" value="28232cbd-e91b-409d-b4cf-35a66b5d840d"><input type="hidden" name="subject" value="New message from ward-roberts.com"><input type="hidden" name="from_name" value="ward-roberts.com">
 <label><span class="visually-hidden">name</span><input type="text" name="name" autocomplete="name" placeholder="name" required="" maxlength="120"></label>
 <label><span class="visually-hidden">reply email</span><input type="email" name="email" autocomplete="email" inputmode="email" placeholder="reply email" required="" maxlength="240"></label>
 <label><span class="visually-hidden">message</span><textarea name="message" placeholder="message" required="" maxlength="5000" rows="1"></textarea></label>
@@ -17,7 +18,7 @@
 </section>
 <section class="subscribe-section" aria-labelledby="subscribe-title">
 <h2 id="subscribe-title">sign up for new work and exhibitions</h2>
-<form class="editorial-form subscribe-form" method="post" action="/api/subscribe" data-endpoint="/api/subscribe" data-success="check your email">
+<form class="editorial-form subscribe-form" method="post" action="https://app.kit.com/forms/10295504/subscriptions" data-endpoint="https://app.kit.com/forms/10295504/subscriptions" data-success="check your email">
 <label><span class="visually-hidden">email</span><input type="email" name="email_address" autocomplete="email" inputmode="email" placeholder="email" required="" maxlength="240"></label>
 <div hidden aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
 <button type="submit">subscribe</button>

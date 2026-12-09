@@ -719,12 +719,12 @@
     const form=event.target.closest('form[data-endpoint]');if(!form)return;
     event.preventDefault();if(form.getAttribute('aria-busy')==='true')return;
     const button=form.querySelector('button[type="submit"]'),status=form.parentElement.querySelector('[data-form-status]');
-    const data=Object.fromEntries(new FormData(form));button.disabled=true;form.setAttribute('aria-busy','true');status.textContent='';
+    const data=Object.fromEntries(new FormData(form));const isKit=form.dataset.endpoint.indexOf('kit.com')>-1;button.disabled=true;form.setAttribute('aria-busy','true');status.textContent='';
     const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),15000);
     try{
-      const response=await fetch(form.dataset.endpoint,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(data),signal:controller.signal});
+      if(data.website){form.reset();form.hidden=true;status.textContent=form.dataset.success;return;}delete data.website;const response=await fetch(form.dataset.endpoint,isKit?{method:'POST',headers:{'accept':'application/json'},body:(()=>{const f=new FormData();Object.keys(data).forEach(k=>f.append(k,data[k]));return f;})(),signal:controller.signal}:{method:'POST',headers:{'content-type':'application/json','accept':'application/json'},body:JSON.stringify(data),signal:controller.signal});
       const result=await response.json().catch(()=>({}));
-      if(!response.ok||result.ok!==true)throw new Error(result.error||'Please try again.');
+      if(!response.ok||!(result.ok===true||result.success===true||result.status==='success'||(isKit&&!result.errors&&!result.error)))throw new Error(result.error||'Please try again.');
       form.reset();form.hidden=true;status.textContent=form.dataset.success;status.tabIndex=-1;status.focus({preventScroll:true});
     }catch(error){status.textContent=error.name==='AbortError'?'The connection took too long. Please try again.':error instanceof TypeError?'Please check your connection and try again.':error.message||'Please try again.';button.disabled=false;}
     finally{clearTimeout(timeout);form.removeAttribute('aria-busy');}
