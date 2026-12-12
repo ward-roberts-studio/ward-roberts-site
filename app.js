@@ -523,7 +523,7 @@
     const task=(async()=>{
       const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),12000);
       try{
-        const response=await fetch(path==='/'?'/index.html':path+'/index.html',{signal:controller.signal});
+        const response=await fetch(path==='/' ? '/' : path+'/',{signal:controller.signal});
         if(!response.ok)throw new Error('Page unavailable');
         const doc=new DOMParser().parseFromString(await response.text(),'text/html');
         if(!doc.querySelector('#main'))throw new Error('Page unavailable');
@@ -673,9 +673,11 @@
     }
     const category = event.target.closest('[data-home-category]');
     if (category) {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+      event.preventDefault();
       const selected = category.dataset.homeCategory;
-      for (const button of main.querySelectorAll('[data-home-category]')) {
-        button.setAttribute('aria-pressed', String(button === category));
+      for (const option of main.querySelectorAll('[data-home-category]')) {
+        option.setAttribute('aria-current', String(option === category));
       }
       const sheet = main.querySelector('[data-category-map]');
       const categories = new Map(sheet.dataset.categoryMap.split(' ').map(entry => entry.split(':')));

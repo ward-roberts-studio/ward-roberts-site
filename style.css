@@ -349,10 +349,10 @@ body.is-gallery:not(.is-fullscreen) .gallery{touch-action:pan-x pan-y pinch-zoom
 .tile-video img{width:100%;height:auto;max-height:none;aspect-ratio:12/5;object-fit:cover;object-position:center;background:var(--page-background)}.tile-video-flotsam img{object-position:center 58%}
 
 .header .nav > a[aria-current] > .nav-label,
-.print-filters > button[aria-pressed="true"] > span,
+.print-filters > :is(button[aria-pressed="true"], a[aria-current="true"]) > span,
 .info-list-link { position: relative; }
 .header .nav > a[aria-current] > .nav-label::after,
-.print-filters > button[aria-pressed="true"] > span::after,
+.print-filters > :is(button[aria-pressed="true"], a[aria-current="true"]) > span::after,
 .info-list-link:is(:hover,:focus-visible)::after {
   content: "";
   position: absolute;
@@ -363,7 +363,7 @@ body.is-gallery:not(.is-fullscreen) .gallery{touch-action:pan-x pan-y pinch-zoom
   transform-origin: left center;
 }
 .header .nav > a[aria-current] > .nav-label::after,
-.print-filters > button[aria-pressed="true"] > span::after,
+.print-filters > :is(button[aria-pressed="true"], a[aria-current="true"]) > span::after,
 .info-list-link:is(:hover,:focus-visible)::after {
   background:
     radial-gradient(ellipse at 31% 36%, #fff9 0 14%, transparent 31%) 0 0 / 4.1px 2.7px,
@@ -371,7 +371,7 @@ body.is-gallery:not(.is-fullscreen) .gallery{touch-action:pan-x pan-y pinch-zoom
     linear-gradient(175deg, #f5d1d9 5%, #e6a8b7 54%, #edbfca 88%);
 }
 .header .nav > a[aria-current] > .nav-label::after,
-.print-filters > button[aria-pressed="true"] > span::after {
+.print-filters > :is(button[aria-pressed="true"], a[aria-current="true"]) > span::after {
   inset: auto 0 -4px;
   transform-origin: center;
 }
@@ -383,7 +383,7 @@ body.is-gallery:not(.is-fullscreen) .gallery{touch-action:pan-x pan-y pinch-zoom
 :is(#info-details, #exhibitions, #selected-press) { scroll-margin-top: 24px; }
 @media (prefers-reduced-motion: no-preference) {
   .header .nav > a[aria-current] > .nav-label::after,
-  .print-filters > button[aria-pressed="true"] > span::after,
+  .print-filters > :is(button[aria-pressed="true"], a[aria-current="true"]) > span::after,
   .info-list-link:is(:hover,:focus-visible)::after { animation: crayon-line 320ms var(--ease) both; }
   @keyframes crayon-line {
     from { opacity: 0; transform: scaleX(.78); }
@@ -392,10 +392,10 @@ body.is-gallery:not(.is-fullscreen) .gallery{touch-action:pan-x pan-y pinch-zoom
 }
 @media (forced-colors: active) {
   .header .nav > a[aria-current] > .nav-label,
-  .print-filters > button[aria-pressed="true"] > span,
+  .print-filters > :is(button[aria-pressed="true"], a[aria-current="true"]) > span,
   .info-list-link:is(:hover,:focus-visible) { text-decoration: underline; text-underline-offset: 6px; }
   .header .nav > a[aria-current] > .nav-label::after,
-  .print-filters > button[aria-pressed="true"] > span::after,
+  .print-filters > :is(button[aria-pressed="true"], a[aria-current="true"]) > span::after,
   .info-list-link:is(:hover,:focus-visible)::after { display: none; }
 }
 

@@ -19,7 +19,7 @@
 
   function scopedPath(path, scope) {
     const search = scope.toString();
-    return search ? `${path}/?${search}` : path;
+    return search ? `${path}/?${search}` : path + "/";
   }
 
   function sync(){
@@ -131,7 +131,7 @@ Preferred size or framing (optional):`;
     let link=label.querySelector('[data-print-current]');const work=catalogue?.works.find(w=>w.id===id);
     if(!work){link?.remove();return;}
     if(!link){link=document.createElement('a');link.dataset.printCurrent='';link.dataset.nav='';link.className='print-available';label.append(link);}
-    link.href='/prints/'+work.id;link.textContent='print details';
+    link.href='/prints/'+work.id+'/';link.textContent='print details';
   }
   const countryKey = 'ward-print-country-v1';
   const europeanCountries = new Set(
